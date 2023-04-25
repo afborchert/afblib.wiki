@@ -34,7 +34,7 @@ an initializer is to be used:
 
 _strlist_ objects grow by themselves. However, if the number of
 elements can be estimated or is known, it might be preferably to
-use _strlist\_read_ to assure that there is space ready allocated
+use _strlist\_ready_ to assure that there is space ready allocated
 for at least _len_ entries. _strlist\_readyplus_ works similar
 to _strlist\_ready_ but adds implicitly the current number of
 list members to _len_.
