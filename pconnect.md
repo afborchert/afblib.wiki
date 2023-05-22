@@ -39,18 +39,18 @@ _pconnect2_ works similar to _pconnect_ but connects in the spawned off
 process _fd_ to the remaining standard input or output file descriptor
 not connected to the pipeline. This allows pipelines to be chained.
 However, _fd_ needs to be shared using _pshare_ (see below) if
-this file descriptor belong to another pipe end returned by
+this file descriptor belongs to another pipe end returned by
 _pconnect_ or _pconnect2_.
 
 All pipe ends returned by _pconnect_ and _pconnect2_ are protected
 against being inherited through _fork_ or _exec_. This protection
 can be lifted using _pshare_. This is necessary if a pipe end
-is to be passed on to a child. In case of a shared pipe end
+is to be inherited to forked-off process. In case of a shared pipe end,
 _pcut_ and _pwait_ can be used instead of _phangup_. _pcut_
 closes the file descriptor associated with the pipe end while
 _pwait_ waits for the associated process to terminate.
 This separation allows _pcut_ to be invoked immediately after
-the _fork_ on the parent side.
+the invocation of _fork_ on the parent side.
 
 # DIAGNOSTICS
 

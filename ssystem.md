@@ -4,7 +4,9 @@ ssystem -- secure variant of system()
 
 # SYNOPSIS
 
-    int ssystem(char** argv)
+    #include <afblib/ssystem.h>
+
+    int ssystem(char* argv[]);
 
 # DESCRIPTION
 
